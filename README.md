@@ -7,6 +7,7 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 - **Two playable chefs**, Cleo and Leo, with their own artwork and their own endings
 - **Seven story scenes** with a baker, a penguin, a quokka, a cow, a tomato farmer, a cheese-expert mouse and a sauce seagull. Every scene is a choice between two options.
 - **Scoring system**: each choice is worth a different number of points, and some choices cost you points
+- **Reactions to your choices**: when you give a bad answer, the character in the scene is shown with tears
 - **Four endings** based on your final score, from "Have you even tried?!" to "You are the chosen one!"
 - **Persistent leaderboard** of the top 10 chefs, stored in a PostgreSQL database
 - **Hand-drawn art, custom font and sound effects**
@@ -61,7 +62,7 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 
 1. Click **Start**, enter a username and pick your chef.
 2. In each scene, read what the character says, then choose between two answers.
-3. Your choice decides which ingredient you get and how many points it is worth.
+3. Your choice decides which ingredient you get and how many points it is worth. Choose badly and the character in the scene starts crying.
 4. After the last scene you see your ending and your final score. Your score is saved to the leaderboard.
 
 Replaying with an existing username asks whether to reset that player's score.
