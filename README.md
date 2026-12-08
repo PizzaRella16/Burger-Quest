@@ -2,9 +2,6 @@
 
 A 2D story-driven desktop game written in Java. You play a young chef who has just finished culinary school. The King wants the perfect burger, and to prove yourself you must travel the kingdom, meet seven quirky characters and collect the best ingredients. Choose well and you become a legend. Choose badly and the King will let you know.
 
-<!-- TODO: add a hero image or a short GIF of the gameplay here -->
-<!-- ![Burger Quest gameplay](docs/screenshots/gameplay.gif) -->
-
 ## ✨ Features
 
 - **Two playable chefs**, Cleo and Leo, with their own artwork and their own endings
@@ -18,15 +15,20 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 
 | Main menu | Character select |
 |---|---|
-| ![Main menu](docs/screenshots/menu.png) | ![Character select](docs/screenshots/character-select.png) |
+| ![Main menu](read_me_images/main_menu.png) | ![Character select](read_me_images/char_sel.png) |
 
 | Gameplay | Gameplay |
 |---|---|
-| ![Gameplay 1](docs/screenshots/gameplay-1.png) | ![Gameplay 2](docs/screenshots/gameplay-2.png) |
+| ![Gameplay 1](read_me_images/1.png) | ![Gameplay 2](read_me_images/2.png) |
+| ![Gameplay 3](read_me_images/main_menu.png) | ![Gameplay 4](read_me_images/main_menu.png) |
 
-| Endings | Leaderboard |
+| Endings |
 |---|---|
-| ![Endings](docs/screenshots/endings.png) | ![Leaderboard](docs/screenshots/leaderboard.png) |
+| ![Best ending](read_me_images/best.png) | ![Leaderboard](read_me_images/mid.png) | ![Leaderboard](read_me_images/worse.png)
+
+| Leaderboard |
+|---|---|
+| ![Best ending](read_me_images/best.png) | ![Leaderboard](docs/screenshots/leaderboard.png) |
 
 ## 🎮 How to play
 
