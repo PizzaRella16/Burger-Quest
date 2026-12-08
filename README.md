@@ -18,7 +18,7 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 
 | Main menu | Character select |
 |---|---|
-| ![Main menu](docs/screenshots/menu.png) | ![Character select](docs/screenshots/character-select.png) |
+| ![Main menu](read_me_images/main_menu.png) | ![Character select](read_me_images/main_menu.png) |
 
 | Gameplay | Gameplay |
 |---|---|
