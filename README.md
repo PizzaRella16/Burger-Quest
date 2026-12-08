@@ -17,18 +17,21 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 |---|---|
 | ![Main menu](read_me_images/main_menu.png) | ![Character select](read_me_images/char_sel.png) |
 
+| Leaderboard |
+|---|---|
+| ![Leaderboard](read_me_images/lead.png) | ![Intro](read_me_images/intro.png) |
+
 | Gameplay | Gameplay |
 |---|---|
 | ![Gameplay 1](read_me_images/1.png) | ![Gameplay 2](read_me_images/2.png) |
-| ![Gameplay 3](read_me_images/main_menu.png) | ![Gameplay 4](read_me_images/main_menu.png) |
+| ![Gameplay 3](read_me_images/3.png) | ![Gameplay 4](read_me_images/4.png) |
+| ![Gameplay 3](read_me_images/6.png) | ![Gameplay 4](read_me_images/5.png) |
+| ![Gameplay 3](read_me_images/7.png) | ![Gameplay 4](read_me_images/8.png) |
 
 | Endings |
 |---|---|
 | ![Best ending](read_me_images/best.png) | ![Leaderboard](read_me_images/mid.png) | ![Leaderboard](read_me_images/worse.png)
 
-| Leaderboard |
-|---|---|
-| ![Best ending](read_me_images/best.png) | ![Leaderboard](docs/screenshots/leaderboard.png) |
 
 ## 🎮 How to play
 
@@ -114,13 +117,8 @@ Replace `21` with your JDK version if it differs.
 
 ## 👥 Credits
 
-<!-- TODO: fill in the team and the sources -->
-- **Code and art:** Oana Istrate <!-- add teammates and what each person did -->
-- **Sound effects:** <!-- source and license -->
-- **Font:** Bukhari <!-- source and license -->
+- **Code and art:** Oana Istrate
+- **Sound effects:** Web
+- **Font:** Bukhari
 
 Made as a university project at the Technical University of Cluj-Napoca.
-
-## 📄 License
-
-<!-- TODO: choose a license, e.g. MIT for the code. Mention separately if the artwork is all rights reserved. -->
