@@ -13,25 +13,49 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
 
 ## 📸 Screenshots
 
-| Main menu | Character select |
-|---|---|
-| ![Main menu](read_me_images/main_menu.png) | ![Character select](read_me_images/char_sel.png) |
+<table>
+  <tr>
+    <td align="center" width="50%"><b>Main menu</b><br><img src="read_me_images/main_menu.png" alt="Main menu"></td>
+    <td align="center" width="50%"><b>Character select</b><br><img src="read_me_images/char_sel.png" alt="Character select"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Intro</b><br><img src="read_me_images/intro.png" alt="Intro"></td>
+    <td align="center" width="50%"><b>Leaderboard</b><br><img src="read_me_images/lead.png" alt="Leaderboard"></td>
+  </tr>
+</table>
 
-| Leaderboard |
-|---|---|
-| ![Leaderboard](read_me_images/lead.png) | ![Intro](read_me_images/intro.png) |
+<table>
+  <tr>
+    <td align="center" colspan="2"><b>Gameplay</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="read_me_images/1.png" alt="Gameplay 1"></td>
+    <td align="center" width="50%"><img src="read_me_images/2.png" alt="Gameplay 2"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="read_me_images/3.png" alt="Gameplay 3"></td>
+    <td align="center" width="50%"><img src="read_me_images/4.png" alt="Gameplay 4"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="read_me_images/6.png" alt="Gameplay 5"></td>
+    <td align="center" width="50%"><img src="read_me_images/5.png" alt="Gameplay 6"></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="read_me_images/7.png" alt="Gameplay 7"></td>
+    <td align="center" width="50%"><img src="read_me_images/8.png" alt="Gameplay 8"></td>
+  </tr>
+</table>
 
-| Gameplay | Gameplay |
-|---|---|
-| ![Gameplay 1](read_me_images/1.png) | ![Gameplay 2](read_me_images/2.png) |
-| ![Gameplay 3](read_me_images/3.png) | ![Gameplay 4](read_me_images/4.png) |
-| ![Gameplay 3](read_me_images/6.png) | ![Gameplay 4](read_me_images/5.png) |
-| ![Gameplay 3](read_me_images/7.png) | ![Gameplay 4](read_me_images/8.png) |
-
-| Endings |
-|---|---|
-| ![Best ending](read_me_images/best.png) | ![Leaderboard](read_me_images/mid.png) | ![Leaderboard](read_me_images/worse.png)
-
+<table>
+  <tr>
+    <td align="center" colspan="3"><b>Endings</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="read_me_images/best.png" alt="Best ending"><br>Best</td>
+    <td align="center" width="33%"><img src="read_me_images/mid.png" alt="Average ending"><br>Average</td>
+    <td align="center" width="33%"><img src="read_me_images/worse.png" alt="Worst ending"><br>Worst</td>
+  </tr>
+</table>
 
 ## 🎮 How to play
 
@@ -49,12 +73,14 @@ Replaying with an existing username asks whether to reset that player's score.
 - **MVC structure**: `model`, `view` and `controller` packages
 
 ```
+lib/                 PostgreSQL JDBC driver (.jar)
 src/
 ├── Main.java
 ├── model/        game logic, scenes, scoring, database access, sound
 ├── view/         menu, login, game, final and leaderboard screens
 ├── controller/   game flow and button handling
 └── resources/    images, sounds and the Bukhari font
+read_me_images/      screenshots used in this README
 database_setup.sql   creates the leaderboard table
 ```
 
@@ -64,13 +90,14 @@ database_setup.sql   creates the leaderboard table
 
 - **JDK 25**, or JDK 21–24 with `--enable-preview`. `Main.java` uses an unnamed class with a bare `void main()`.
 - **PostgreSQL** (the setup file was exported from PostgreSQL 18)
-- The [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download/) (a `.jar` file, not included in this repository)
+
+The PostgreSQL JDBC driver is **already included** in the `lib/` folder, so you don't need to download it. If you prefer a newer version, get it from the [official site](https://jdbc.postgresql.org/download/) and replace the `.jar` in `lib/`.
 
 ### 1. Set up the database
 
 ```bash
-createdb burger_quest_db
-psql -d burger_quest_db -f database_setup.sql
+createdb -U postgres burger_quest_db
+psql -U postgres -d burger_quest_db -f database_setup.sql
 ```
 
 ### 2. Add your database credentials
@@ -87,21 +114,28 @@ Do not commit your real password.
 
 ### 3. Run the game
 
-**IntelliJ IDEA:** add the PostgreSQL JDBC `.jar` as a library, set the working directory to the project root, and run `Main`.
+**IntelliJ IDEA:** open the project, go to **File → Project Structure → Libraries → + → Java**, select the `.jar` from the `lib/` folder, and run `Main` with the project root as the working directory.
 
-**Command line:** run these from the project root, because the game loads its assets from `src/resources/`. Replace `postgresql.jar` with the path to your driver. On Windows, use `;` instead of `:` in the classpath.
+**Command line:** run these from the project root, because the game loads its assets from `src/resources/`. The `lib/*` classpath entry picks up the driver in `lib/`. On Windows, use `;` instead of `:` in the classpath.
 
 ```bash
 # JDK 25
-javac -cp postgresql.jar -d out $(find src -name "*.java")
-java -cp out:postgresql.jar Main
+javac -cp "lib/*" -d out $(find src -name "*.java")
+java -cp "out:lib/*" Main
 
 # JDK 21-24
-javac --enable-preview --release 21 -cp postgresql.jar -d out $(find src -name "*.java")
-java --enable-preview -cp out:postgresql.jar Main
+javac --enable-preview --release 21 -cp "lib/*" -d out $(find src -name "*.java")
+java --enable-preview -cp "out:lib/*" Main
 ```
 
 Replace `21` with your JDK version if it differs.
+
+On Windows PowerShell, compile with:
+
+```powershell
+javac --enable-preview --release 21 -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java --enable-preview -cp "out;lib/*" Main
+```
 
 ## ⚠️ Known limitations
 
@@ -120,5 +154,6 @@ Replace `21` with your JDK version if it differs.
 - **Code and art:** Oana Istrate
 - **Sound effects:** Web
 - **Font:** Bukhari
+- **Database driver:** [PostgreSQL JDBC Driver](https://jdbc.postgresql.org/) (BSD-2-Clause license)
 
 Made as a university project at the Technical University of Cluj-Napoca.
