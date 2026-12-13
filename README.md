@@ -87,56 +87,48 @@ database_setup.sql   creates the leaderboard table
 
 ## 🚀 Getting started
 
-### Requirements
+**You need:** [JDK](https://adoptium.net/) 25 (or JDK 21–24, see the note in step 4) and [PostgreSQL](https://www.postgresql.org/download/). The PostgreSQL JDBC driver is already included in the `lib/` folder.
 
-- **JDK 25**, or JDK 21–24 with `--enable-preview`. `Main.java` uses an unnamed class with a bare `void main()`.
-- **PostgreSQL** (the setup file was exported from PostgreSQL 18)
+**1. Get the project.** Download it as a ZIP (green **Code** button → **Download ZIP**) and unzip it, or clone it with Git.
 
-The PostgreSQL JDBC driver is **already included** in the `lib/` folder, so you don't need to download it. If you prefer a newer version, get it from the [official site](https://jdbc.postgresql.org/download/) and replace the `.jar` in `lib/`.
-
-### 1. Set up the database
+**2. Create the database.** In a terminal, run:
 
 ```bash
 createdb -U postgres burger_quest_db
 psql -U postgres -d burger_quest_db -f database_setup.sql
 ```
 
-### 2. Add your database credentials
+**3. Enter your database login.** Open `src/model/DatabaseHelper.java` and replace `YOURUSERNAME` and `YOURPASSWORD` with your PostgreSQL username (usually `postgres`) and password. Don't commit your real password.
 
-Open `src/model/DatabaseHelper.java` and replace the placeholders:
+**4. Open it in IntelliJ IDEA.**
+- Open the folder that contains `src/` as the project.
+- In the `lib/` folder, right-click the `.jar` file and choose **Add as Library…**
+- If you use JDK 21–24, go to **File → Project Structure → Project** and set the language level to the one marked **(Preview)**. `Main.java` uses a bare `void main()`, which needs it before JDK 25.
 
-```java
-private static final String URL = "jdbc:postgresql://localhost:5432/burger_quest_db";
-private static final String USER = "YOURUSERNAME";
-private static final String PASSWORD = "YOURPASSWORD";
-```
+**5. Run `Main`.** Start it from `src/Main.java`.
 
-Do not commit your real password.
+<details>
+<summary><b>Run from the command line instead</b></summary>
 
-### 3. Run the game
+<br>
 
-**IntelliJ IDEA:** open the project, go to **File → Project Structure → Libraries → + → Java**, select the `.jar` from the `lib/` folder, and run `Main` with the project root as the working directory.
+Run these from the project root, because the game loads its assets from `src/resources/`. The `lib/*` entry picks up the driver in `lib/`.
 
-**Command line:** run these from the project root, because the game loads its assets from `src/resources/`. The `lib/*` classpath entry picks up the driver in `lib/`. On Windows, use `;` instead of `:` in the classpath.
-
+**macOS / Linux, JDK 25:**
 ```bash
-# JDK 25
 javac -cp "lib/*" -d out $(find src -name "*.java")
 java -cp "out:lib/*" Main
-
-# JDK 21-24
-javac --enable-preview --release 21 -cp "lib/*" -d out $(find src -name "*.java")
-java --enable-preview -cp "out:lib/*" Main
 ```
 
-Replace `21` with your JDK version if it differs.
-
-On Windows PowerShell, compile with:
-
+**Windows PowerShell, JDK 25:**
 ```powershell
-javac --enable-preview --release 21 -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-java --enable-preview -cp "out;lib/*" Main
+javac -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp "out;lib/*" Main
 ```
+
+**JDK 21–24:** add `--enable-preview --release <your JDK version>` to the `javac` command and `--enable-preview` to the `java` command.
+
+</details>
 
 ## ⚠️ Known limitations
 
