@@ -43,7 +43,7 @@ A 2D story-driven desktop game written in Java. You play a young chef who has ju
   </tr>
   <tr>
     <td align="center" width="50%"><img src="read_me_images/7.png" alt="Gameplay 7"></td>
-    <td align="center" width="50%"><img src="read_me_images/8.png" alt="Gameplay 8"></td>
+    <td align="center" width="50%"><img src="read_me_images/9.png" alt="Gameplay 8"></td>
   </tr>
 </table>
 
